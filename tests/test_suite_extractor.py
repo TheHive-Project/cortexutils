@@ -95,6 +95,20 @@ class TestExtractorValidInput(unittest.TestCase):
             "mail single string: wrong data type.",
         )
 
+    def test_mail_with_hyphen_in_domain(self):
+        self.assertEqual(
+            self.extractor.check_string(value="billing@my-company.com"),
+            "mail",
+            "mail with a hyphen in the domain: wrong data type.",
+        )
+
+    def test_mail_with_plus_in_local_part(self):
+        self.assertEqual(
+            self.extractor.check_string(value="user+news@mail.org"),
+            "mail",
+            "mail with a plus in the local part: wrong data type.",
+        )
+
     def test_single_regkey(self):
         self.assertEqual(
             self.extractor.check_string(

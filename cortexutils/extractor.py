@@ -122,7 +122,7 @@ class Extractor:
         )
 
         # mail
-        regex.append({"type": "mail", "regex": re.compile(r"[\w.\-]+@\w+\.[\w.]+")})
+        regex.append({"type": "mail", "regex": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")})
 
         # fqdn
         regex.append(
